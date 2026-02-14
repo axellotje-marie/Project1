@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muj's Museum</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #2c3e50;
+            font-family: 'Press Start 2P', cursive;
+        }
+        
+        #mainContainer {
+            position: relative;
+        }
+        
+        #gameContainer {
+            text-align: center;
+        }
+        
+        #postcardContainer {
+            position: absolute;
+            left: calc(100% + 30px);
+            top: 0;
+            width: 350px;
+            min-height: 400px;
+        }
+        
+        #postcard {
+            display: none;
+            background-color: #f5f5dc;
+            border: 4px solid #ff69b4;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+            position: relative;
+            font-family: Georgia, serif;
+        }
+        
+        #postcard.active {
+            display: block;
+        }
+        
+        #postcardTitle {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c1810;
+            text-align: center;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ff69b4;
+            padding-bottom: 10px;
+        }
+        
+        #postcardPhoto {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            object-position: center center;
+            border: 2px solid #999;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        #postcardPhoto.bottom-focus {
+            object-position: center 75%;
+        }
+        
+        #postcardPhoto.hidden {
+            display: none;
+        }
+        
+        #postcardText {
+            color: #2c1810;
+            font-size: 13px;
+            line-height: 1.6;
+            text-align: left;
+            min-height: 100px;
+            white-space: pre-wrap;
+        }
+        
+        #closeButton {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            background-color: #ff69b4;
+            border: 2px solid #c71585;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #ffffff;
+            border-radius: 4px;
+        }
+        
+        #closeButton:hover {
+            background-color: #ff85c1;
+        }
+        
+        canvas {
+            border: 4px solid #34495e;
+            background-color: #ecf0f1;
+            image-rendering: pixelated;
+            image-rendering: crisp-edges;
+            cursor: default;
+        }
+        
+        canvas.clickable {
+            cursor: pointer;
+        }
+        
+        #instructions {
+            color: #ecf0f1;
+            margin-top: 20px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+<body>
+    <div id="mainContainer">
+        <div id="gameContainer">
+            <canvas id="gameCanvas" width="600" height="600"></canvas>
+            <div id="instructions">Use Arrow Keys to Move</div>
+        </div>
+        <div id="postcardContainer">
+            <div id="postcard">
+                <div id="closeButton">×</div>
+                <div id="postcardTitle"></div>
+                <img id="postcardPhoto" src="" alt="Destination photo">
+                <div id="postcardText"></div>
+            </div>
+        </div>
+    </div>
+    <script src="game.js"></script>
+</body>
+</html>
